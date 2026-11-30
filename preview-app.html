@@ -35,9 +35,9 @@
     };
     const previewMessages = [
       { message_id: 0, role: 'user', message: '先看看窗外的雨。', is_hidden: false },
-      { message_id: 1, role: 'assistant', message: '她把杯子推到你面前，杯壁还留着温度。\n\n「今晚的雨，好像不打算停。」', is_hidden: false },
-      { message_id: 2, role: 'assistant', message: '林清在沙发另一头坐下，外套没有收走，只是搭在椅背上。她侧过脸看你，像是在等一个不必急着回答的问题。', is_hidden: false },
-      { message_id: 3, role: 'assistant', message: '<div data-test-banner style="min-height:100vh;padding:18px;border:1px solid #d9c6cc;border-radius:12px;background:#fdf6f8">预设前端面板（min-height:100vh）<p>用于检验 iframe 高度是否被 100vh 撑开。</p></div>', is_hidden: false },
+      { message_id: 1, role: 'assistant', name: '林清', message: '她把杯子推到你面前，杯壁还留着温度。\n\n「今晚的雨，好像不打算停。」', is_hidden: false },
+      { message_id: 2, role: 'assistant', name: '苏玥', message: '林清在沙发另一头坐下，外套没有收走，只是搭在椅背上。她侧过脸看你，像是在等一个不必急着回答的问题。', is_hidden: false },
+      { message_id: 3, role: 'assistant', name: '林清', message: '<div data-test-banner style="min-height:100vh;padding:18px;border:1px solid #d9c6cc;border-radius:12px;background:#fdf6f8">预设前端面板（min-height:100vh）<p>用于检验 iframe 高度是否被 100vh 撑开。</p></div>', is_hidden: false },
     ];
     window.getLastMessageId = () => 3;
     /* ?opening=1：清空楼层，让前端进入开局表单视图 */
@@ -48,7 +48,18 @@
     }
     window.getCurrentMessageId = () => 2;
     window.getChatMessages = () => previewMessages;
-    window.getVariables = () => ({ stat_data: previewState });
+    /* 按楼层给不同的环境快照，用来演示「场次分隔」 */
+    window.getVariables = opt => {
+      const id = Number(opt?.message_id);
+      const times = ['21:30', '21:40', '22:41', '22:52'];
+      const places = ['铃兰公寓·客厅', '铃兰公寓·客厅', '昙夜酒吧', '昙夜酒吧'];
+      const copy = JSON.parse(JSON.stringify(previewState));
+      if (Number.isFinite(id) && id >= 0) {
+        copy.环境.时间 = times[id] ?? '22:41';
+        copy.环境.地点.具体地点 = places[id] ?? '昙夜酒吧';
+      }
+      return { stat_data: copy };
+    };
     window.SillyTavern = { characterId: 'preview' };
     window._ = {
       get(object, path, fallback) {

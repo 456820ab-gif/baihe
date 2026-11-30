@@ -1,3 +1,4 @@
+import { CHARACTERS } from '../../characters';
 import { hostDocument, hostWindow } from './host';
 import { readData } from './state';
 
@@ -27,8 +28,9 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string,
 
 /* 纯文本正文按行包成节点：引用行与强调行各自成样式，文字本身一字不改 */
 function renderProse(host: HTMLElement, content: string) {
-  content.split('\n').forEach(line => {
+  content.split('\n').forEach((line, index) => {
     const span = make('span', 'story-line');
+    span.style.setProperty('--i', String(index));
     const trimmed = line.trim();
     if (trimmed.startsWith('>')) {
       span.classList.add('is-quote');
@@ -228,7 +230,12 @@ export function mountChat(host: HTMLElement): ChatHandle {
 
   function appendTyping() {
     if (list.querySelector('.story-typing')) return;
-    list.append(make('p', 'story-typing', '她正在回应…'));
+    const line = make('p', 'story-typing');
+    line.append(make('span', 'story-typing-label', '她正在回应'));
+    const dots = make('span', 'story-typing-dots');
+    dots.append(make('i'), make('i'), make('i'));
+    line.append(dots);
+    list.append(line);
   }
 
   const seenIds = new Map<number, string>();
@@ -241,10 +248,45 @@ export function mountChat(host: HTMLElement): ChatHandle {
     return `${row.message_id}\u0000${row.role}\u0000${isLast ? 1 : 0}\u0000${name}\u0000${digest(body)}`;
   }
 
-  function buildMessage(row: ChatRow, segments: MessageSegment[], name: string, isLast: boolean) {
+  /* 说话人铭牌：一枚角色色头像 + 名字，让每条消息有「谁在说话」的实体感 */
+function speakerPlate(name: string, isUser: boolean) {
+  const plate = make('div', 'story-speaker');
+  const def = CHARACTERS.find(item => item.name === name);
+  const avatar = make('span', 'story-avatar', (def?.glyph ?? name).slice(0, 1));
+  if (def) {
+    plate.style.setProperty('--m-accent', def.accent);
+    plate.style.setProperty('--m-soft', def.accentSoft);
+  } else if (isUser) {
+    plate.style.setProperty('--m-accent', 'var(--paper-jade)');
+    plate.style.setProperty('--m-soft', 'rgba(95, 139, 121, 0.14)');
+  }
+  plate.append(avatar, make('span', 'story-speaker-name', name));
+  return plate;
+}
+
+/* 每条消息自己的环境快照：用于在时间/地点变化处插入场次分隔 */
+const envCache = new Map<number, string>();
+
+function envOf(messageId: number) {
+  if (envCache.has(messageId)) return envCache.get(messageId) ?? '';
+  let label: string;
+  try {
+    const stat = getVariables({ type: 'message', message_id: messageId })?.stat_data as Record<string, unknown> | undefined;
+    const env = stat?.['环境'] as Record<string, unknown> | undefined;
+    const place = env?.['地点'] as Record<string, unknown> | undefined;
+    const parts = [env?.['时间'], place?.['具体地点'] ?? place?.['区域']].filter(v => typeof v === 'string' && v && v !== '待设定');
+    label = parts.join(' · ');
+  } catch {
+    label = '';
+  }
+  envCache.set(messageId, label);
+  return label;
+}
+
+function buildMessage(row: ChatRow, segments: MessageSegment[], name: string, isLast: boolean) {
     const article = make('article', `story-msg story-msg-${row.role === 'user' ? 'user' : 'assistant'}`);
     const head = make('div', 'story-head');
-    if (name) head.append(make('div', 'story-speaker', name));
+    if (name) head.append(speakerPlate(name, row.role === 'user'));
     head.append(meta(row));
     head.append(messageActions(row, isLast));
     const content = make('div', 'story-content');
@@ -316,10 +358,32 @@ export function mountChat(host: HTMLElement): ChatHandle {
       nodes.delete(id);
     });
 
+    /* 先清掉上一轮的场次分隔：下面的重排按 children 索引对齐，不能被分隔元素干扰 */
+    list.querySelectorAll(':scope > .story-divider').forEach(node => node.remove());
+
     const typing = list.querySelector<HTMLElement>(':scope > .story-typing');
     ordered.forEach((article, index) => {
       const reference = list.children[index] ?? typing ?? null;
       if (reference !== article) list.insertBefore(article, reference);
+    });
+
+    /* 环境变化处插入场次分隔：换时间/换地点时给读者一个「场景切换」的落点 */
+    const rowOf = new Map<HTMLElement, ChatRow>();
+    rows.forEach(row => { const node = nodes.get(row.message_id); if (node) rowOf.set(node, row); });
+    ordered.forEach((article, index) => {
+      /* 首条不插分隔：顶栏已经显示当前时间与地点，重复一次反而啰嗦 */
+      if (index === 0) return;
+      const row = rowOf.get(article);
+      if (!row) return;
+      const label = envOf(row.message_id);
+      if (!label) return;
+      const previousNode = index > 0 ? ordered[index - 1] : null;
+      const previousRow = previousNode ? rowOf.get(previousNode) : null;
+      const previous = previousRow ? envOf(previousRow.message_id) : '';
+      if (label === previous) return;
+      const divider = make('div', 'story-divider');
+      divider.append(make('span', 'story-divider-line'), make('span', 'story-divider-text', label), make('span', 'story-divider-line'));
+      list.insertBefore(divider, article);
     });
 
     const empty = list.querySelector<HTMLElement>(':scope > .story-empty');

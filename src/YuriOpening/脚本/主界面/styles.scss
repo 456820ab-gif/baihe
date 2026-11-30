@@ -8843,3 +8843,235 @@
 #yuri-front .obs-bloom .bloom-art {
   filter: saturate(0.9) contrast(1.06);
 }
+
+/* ═══════════════════════════════════════════════════════════
+   游戏化演出：说话人铭牌、生成中动效、数值浮字、换场卡、按键手感
+   ═══════════════════════════════════════════════════════════ */
+
+/* 说话人：角色色头像 + 名字，替代原来的小圆点 */
+#yuri-front .story-speaker {
+  gap: 8px;
+}
+
+#yuri-front .story-speaker::before {
+  display: none;
+}
+
+#yuri-front .story-avatar {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  border: 1px solid var(--m-accent, var(--paper-accent));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, var(--m-soft, var(--paper-accent-soft)), var(--paper-face) 78%);
+  color: var(--m-accent, var(--paper-accent));
+  font-family: var(--paper-serif);
+  font-size: 12.5px;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+#yuri-front .story-speaker-name {
+  color: var(--m-accent, var(--paper-accent));
+  font-family: var(--paper-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.18em;
+}
+
+#yuri-front .story-msg-user .story-speaker-name {
+  color: var(--paper-jade);
+}
+
+/* 生成中：三个呼吸点 */
+#yuri-front .story-typing {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 0 6px;
+}
+
+#yuri-front .story-typing-label {
+  color: var(--paper-muted);
+  font-family: var(--paper-serif);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+}
+
+#yuri-front .story-typing-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+#yuri-front .story-typing-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--paper-accent);
+  animation: typing-breath 1.25s ease-in-out infinite;
+}
+
+#yuri-front .story-typing-dots i:nth-child(2) { animation-delay: 0.18s; }
+#yuri-front .story-typing-dots i:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes typing-breath {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0) scale(0.9); }
+  30% { opacity: 1; transform: translateY(-3px) scale(1.1); }
+}
+
+/* 数值上涨：条尾浮一个 +N，向上飘走 */
+#yuri-front .obs-meter {
+  position: relative;
+}
+
+#yuri-front .obs-delta {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  color: var(--paper-jade);
+  font-family: var(--paper-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  animation: delta-float 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  pointer-events: none;
+}
+
+@keyframes delta-float {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  22% { opacity: 1; transform: translateY(0) scale(1); }
+  70% { opacity: 1; transform: translateY(-10px); }
+  100% { opacity: 0; transform: translateY(-18px); }
+}
+
+/* 换场卡：像游戏里的场景切换字幕 */
+#yuri-front .front-scene-card {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 30px 15px;
+  border: 1px solid var(--paper-line);
+  border-radius: 3px;
+  background: rgba(253, 250, 246, 0.94);
+  box-shadow: 0 18px 40px -26px rgba(97, 63, 79, 0.5);
+  transform: translate(-50%, 0);
+  animation: scene-card-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  pointer-events: none;
+}
+
+#yuri-front .front-scene-card.is-leaving {
+  animation: scene-card-out 520ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+#yuri-front .front-scene-kicker {
+  color: var(--paper-accent);
+  font-size: 9px;
+  letter-spacing: 0.34em;
+}
+
+#yuri-front .front-scene-place {
+  color: var(--paper-ink);
+  font-family: var(--paper-serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+#yuri-front .front-scene-meta {
+  color: var(--paper-muted);
+  font-family: var(--paper-serif);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+}
+
+@keyframes scene-card-in {
+  from { opacity: 0; transform: translate(-50%, 10px) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes scene-card-out {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, -12px); }
+}
+
+/* 按键手感：按下轻微下沉，松开回弹 */
+#yuri-front .story-send,
+#yuri-front .obs-tab,
+#yuri-front .obs-close,
+#yuri-front .obs-reset,
+#yuri-front .front-nav-key,
+#yuri-front .front-action,
+#yuri-front .front-player-toggle,
+#yuri-front .map-zoom-button,
+#yuri-front .stepper-button,
+#yuri-front .primary-button {
+  transition: transform 120ms cubic-bezier(0.3, 1.4, 0.5, 1), background-color 160ms ease, color 160ms ease;
+}
+
+#yuri-front .story-send:active,
+#yuri-front .obs-tab:active,
+#yuri-front .obs-close:active,
+#yuri-front .obs-reset:active,
+#yuri-front .front-nav-key:active,
+#yuri-front .front-action:active,
+#yuri-front .front-player-toggle:active,
+#yuri-front .map-zoom-button:active:not(:disabled),
+#yuri-front .stepper-button:active:not(:disabled),
+#yuri-front .primary-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* 关掉动效时，只保留最终状态 */
+#yuri-front[data-animate='false'] .story-typing-dots i,
+#yuri-front[data-animate='false'] .obs-delta,
+#yuri-front[data-animate='false'] .front-scene-card {
+  animation: none;
+}
+
+#yuri-front[data-animate='false'] .obs-delta,
+#yuri-front[data-animate='false'] .front-scene-card {
+  display: none;
+}
+
+/* 场次分隔：换时间/换地点时的一条细线字幕 */
+#yuri-front .story-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 18px;
+  color: var(--paper-muted);
+  font-family: var(--paper-serif);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  animation: divider-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#yuri-front .story-divider-line {
+  height: 1px;
+  flex: 1 1 auto;
+  background: linear-gradient(90deg, transparent, var(--paper-line));
+}
+
+#yuri-front .story-divider-line:last-child {
+  background: linear-gradient(270deg, transparent, var(--paper-line));
+}
+
+#yuri-front .story-divider-text {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@keyframes divider-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+#yuri-front[data-animate='false'] .story-divider {
+  animation: none;
+}

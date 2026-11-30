@@ -312,11 +312,33 @@ export function mountApp(options: { floor?: boolean } = {}) {
     launcher.hidden = mode !== 'closed' ? true : !nativeMode && safeMessageId() <= 0;
   }
 
+  let lastScene = '';
+
+  /* 换场：地点或时间变了就浮一张场次卡，像游戏里的场景切换字幕 */
+  function announceScene(data: HudData | null, theme: ThemeState) {
+    if (!settings.animate || mode !== 'main') return;
+    const place = formatPlace(data);
+    const time = readPath(data, '环境.时间');
+    const key = `${place}|${time}`;
+    if (!lastScene) { lastScene = key; return; }
+    if (key === lastScene) return;
+    lastScene = key;
+    const card = make('div', 'front-scene-card');
+    card.append(make('span', 'front-scene-kicker', '换场'));
+    card.append(make('strong', 'front-scene-place', place));
+    card.append(make('span', 'front-scene-meta', `${time} · ${weatherLabel(theme.weather)}`));
+    root.append(card);
+    const win = hostWindow();
+    win.setTimeout(() => card.classList.add('is-leaving'), 1400);
+    win.setTimeout(() => card.remove(), 2000);
+  }
+
   function renderChrome() {
     const data = readData();
     const theme = resolveTheme(data);
     renderHeader(data, theme);
     renderPlayer(data);
+    announceScene(data, theme);
     syncLauncher();
   }
 

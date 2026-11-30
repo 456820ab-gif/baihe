@@ -29,6 +29,8 @@ function chip(text: string, tone = '') {
   return make('span', `obs-chip${tone ? ` ${tone}` : ''}`, text);
 }
 
+const lastMeters = new Map<string, number>();
+
 function meter(label: string, value: number | null, tone = '', owner = '') {
   const row = make('div', `obs-meter${tone ? ` ${tone}` : ''}`);
   row.append(make('span', 'obs-meter-label', label));
@@ -37,6 +39,14 @@ function meter(label: string, value: number | null, tone = '', owner = '') {
   paintFill(fill, `${owner}:${label}`, value);
   track.append(fill);
   row.append(track, make('strong', 'obs-meter-value', value === null ? '—' : String(value)));
+  if (value !== null && owner) {
+    const key = `${owner}:${label}`;
+    const previous = lastMeters.get(key);
+    if (previous !== undefined && value > previous) {
+      row.append(make('span', 'obs-delta', `+${value - previous}`));
+    }
+    lastMeters.set(key, value);
+  }
   return row;
 }
 
