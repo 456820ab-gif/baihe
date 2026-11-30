@@ -346,7 +346,7 @@ function envOf(messageId: number) {
 
 /* 世界书约定的台词标签：<say who="林清">「…」</say>
    ST 正则通常会先把它转成「林清：「…」」，这里只做兜底，防止正则没启用时露标签 */
-const TALK_TAG = /<say\s+who\s*=\s*"([^"]+)"\s*>([\s\S]*?)<\/say>/gi;
+const TALK_TAG = /<say\s+who\s*=\s*["']?([^"'>]+?)["']?\s*>([\s\S]*?)<\/say>/gi;
 
 type TalkPart = { kind: 'text'; text: string } | { kind: 'talk'; speaker: string; text: string };
 
