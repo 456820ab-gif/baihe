@@ -27,8 +27,84 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string,
 }
 
 /* 纯文本正文按行包成节点：引用行与强调行各自成样式，文字本身一字不改 */
+type ProseLine =
+  | { kind: 'narration'; text: string }
+  | { kind: 'dialogue'; speaker: string; text: string };
+
+const NAMES = CHARACTERS.map(character => character.name);
+const QUOTE_START = /^[「“"]/;
+const QUOTE_END = /[」”"]$/;
+const CLOSE_QUOTE = /[」”"]/;
+
+function stripBold(line: string) {
+  return line.replace(/\*\*/g, '');
+}
+
+/* 一行是不是「某角色在说话」：前缀式（林清：「…」）与后置式（「…」林清说）都认 */
+function classifyLine(raw: string, lastSpeaker: string): ProseLine {
+  const line = raw.trim();
+  if (!line) return { kind: 'narration', text: raw };
+  const plain = stripBold(line);
+
+  for (const name of NAMES) {
+    const prefixed = plain.match(new RegExp(`^${name}\\s*[：:]?\\s*([「“"][\\s\\S]*[」”"])\\s*[。！？]?$`));
+    if (prefixed) return { kind: 'dialogue', speaker: name, text: prefixed[1] };
+  }
+
+  if (QUOTE_START.test(plain)) {
+    /* 闭合引号要往后找，不能用行尾锚点的 QUOTE_END，否则「…」苏玥说 这种后置归属认不出来 */
+    const close = plain.slice(1).search(CLOSE_QUOTE);
+    if (close >= 0) {
+      const quoted = plain.slice(0, close + 2);
+      const tail = plain.slice(close + 2).replace(/^[，,、\s]+/, '');
+      for (const name of NAMES) {
+        if (tail.startsWith(name)) return { kind: 'dialogue', speaker: name, text: quoted };
+      }
+    }
+    /* 只有引号、没有归属：沿用上一位说话人，属于同一段台词的续行 */
+    const bare = plain.match(/^([「“"][\s\S]*[」”"])\s*[。！？]?$/);
+    if (bare && lastSpeaker) return { kind: 'dialogue', speaker: lastSpeaker, text: bare[1] };
+  }
+
+  return { kind: 'narration', text: raw };
+}
+
+function dialogueBox(speaker: string, text: string) {
+  const def = CHARACTERS.find(character => character.name === speaker);
+  const box = make('div', 'story-dialogue');
+  if (def) {
+    box.style.setProperty('--m-accent', def.accent);
+    box.style.setProperty('--m-soft', def.accentSoft);
+  }
+  const head = make('div', 'story-dialogue-head');
+  const avatar = make('span', 'story-avatar', (def?.glyph ?? speaker).slice(0, 1));
+  head.append(avatar, make('span', 'story-dialogue-name', speaker));
+  const body = make('div', 'story-dialogue-text', text);
+  box.append(head, body);
+  return box;
+}
+
 function renderProse(host: HTMLElement, content: string) {
+  let lastSpeaker = '';
+  let openBox: { speaker: string; node: HTMLElement; text: HTMLElement } | null = null;
+
   content.split('\n').forEach((line, index) => {
+    /* 空行不该把同一段台词切断：上一块还开着就跳过，保持一个角色一块 */
+    if (!line.trim() && openBox) return;
+    const parsed = classifyLine(line, lastSpeaker);
+    if (parsed.kind === 'dialogue') {
+      lastSpeaker = parsed.speaker;
+      if (openBox && openBox.speaker === parsed.speaker) {
+        openBox.text.textContent = `${openBox.text.textContent}\n${parsed.text}`;
+        return;
+      }
+      const box = dialogueBox(parsed.speaker, parsed.text);
+      box.style.setProperty('--i', String(index));
+      host.append(box);
+      openBox = { speaker: parsed.speaker, node: box, text: box.querySelector('.story-dialogue-text') as HTMLElement };
+      return;
+    }
+    openBox = null;
     const span = make('span', 'story-line');
     span.style.setProperty('--i', String(index));
     const trimmed = line.trim();
@@ -248,27 +324,12 @@ export function mountChat(host: HTMLElement): ChatHandle {
     return `${row.message_id}\u0000${row.role}\u0000${isLast ? 1 : 0}\u0000${name}\u0000${digest(body)}`;
   }
 
-  /* 说话人铭牌：一枚角色色头像 + 名字，让每条消息有「谁在说话」的实体感 */
-function speakerPlate(name: string, isUser: boolean) {
-  const plate = make('div', 'story-speaker');
-  const def = CHARACTERS.find(item => item.name === name);
-  const avatar = make('span', 'story-avatar', (def?.glyph ?? name).slice(0, 1));
-  if (def) {
-    plate.style.setProperty('--m-accent', def.accent);
-    plate.style.setProperty('--m-soft', def.accentSoft);
-  } else if (isUser) {
-    plate.style.setProperty('--m-accent', 'var(--paper-jade)');
-    plate.style.setProperty('--m-soft', 'rgba(95, 139, 121, 0.14)');
-  }
-  plate.append(avatar, make('span', 'story-speaker-name', name));
-  return plate;
-}
-
-/* 每条消息自己的环境快照：用于在时间/地点变化处插入场次分隔 */
+  /* 每条消息自己的环境快照：用于在时间/地点变化处插入场次分隔 */
 const envCache = new Map<number, string>();
 
 function envOf(messageId: number) {
-  if (envCache.has(messageId)) return envCache.get(messageId) ?? '';
+  const cached = envCache.get(messageId);
+  if (cached !== undefined) return cached;
   let label: string;
   try {
     const stat = getVariables({ type: 'message', message_id: messageId })?.stat_data as Record<string, unknown> | undefined;
@@ -286,7 +347,6 @@ function envOf(messageId: number) {
 function buildMessage(row: ChatRow, segments: MessageSegment[], name: string, isLast: boolean) {
     const article = make('article', `story-msg story-msg-${row.role === 'user' ? 'user' : 'assistant'}`);
     const head = make('div', 'story-head');
-    if (name) head.append(speakerPlate(name, row.role === 'user'));
     head.append(meta(row));
     head.append(messageActions(row, isLast));
     const content = make('div', 'story-content');

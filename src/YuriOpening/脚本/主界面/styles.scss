@@ -8848,43 +8848,6 @@
    游戏化演出：说话人铭牌、生成中动效、数值浮字、换场卡、按键手感
    ═══════════════════════════════════════════════════════════ */
 
-/* 说话人：角色色头像 + 名字，替代原来的小圆点 */
-#yuri-front .story-speaker {
-  gap: 8px;
-}
-
-#yuri-front .story-speaker::before {
-  display: none;
-}
-
-#yuri-front .story-avatar {
-  display: grid;
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
-  place-items: center;
-  border: 1px solid var(--m-accent, var(--paper-accent));
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 28%, var(--m-soft, var(--paper-accent-soft)), var(--paper-face) 78%);
-  color: var(--m-accent, var(--paper-accent));
-  font-family: var(--paper-serif);
-  font-size: 12.5px;
-  line-height: 1;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-#yuri-front .story-speaker-name {
-  color: var(--m-accent, var(--paper-accent));
-  font-family: var(--paper-serif);
-  font-size: 13.5px;
-  letter-spacing: 0.18em;
-}
-
-#yuri-front .story-msg-user .story-speaker-name {
-  color: var(--paper-jade);
-}
-
 /* 生成中：三个呼吸点 */
 #yuri-front .story-typing {
   display: flex;
@@ -9074,4 +9037,48 @@
 
 #yuri-front[data-animate='false'] .story-divider {
   animation: none;
+}
+
+/* 正文内的角色对话框：一个楼层里谁在说话，就单独起一块 */
+#yuri-front .story-dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 14px 0;
+  padding: 10px 15px 12px;
+  border-left: 2px solid var(--m-accent, var(--paper-accent));
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(118deg, var(--m-soft, var(--paper-accent-soft)), rgba(255, 255, 255, 0) 74%);
+}
+
+#yuri-front .story-dialogue-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#yuri-front .story-dialogue .story-avatar {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  font-size: 11px;
+}
+
+#yuri-front .story-dialogue-name {
+  color: var(--m-accent, var(--paper-accent));
+  font-family: var(--paper-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+}
+
+#yuri-front .story-dialogue-text {
+  color: var(--paper-ink);
+  font-size: 14.5px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+}
+
+/* 用户自己说的话没有角色头像，保持右栏气泡 */
+#yuri-front .story-msg-user .story-text {
+  border-left: 0;
 }
