@@ -35,8 +35,8 @@
     };
     const previewMessages = [
       { message_id: 0, role: 'user', message: '先看看窗外的雨。', is_hidden: false },
-      { message_id: 1, role: 'assistant', name: '林清', message: '雨声把窗子填满。她把杯子推到你面前，杯壁还留着温度。\n\n林清：「今晚的雨，好像不打算停。」\n\n「那就别急着走。」苏玥靠在吧台边，指尖敲了敲杯沿。\n\n苏玥：「反正你也不赶时间。」\n\n林清：「……随你。」', is_hidden: false },
-      { message_id: 2, role: 'assistant', name: '苏玥', message: '林清在沙发另一头坐下，外套没有收走，只是搭在椅背上。\n\n「你们俩，一个比一个能熬。」苏玥说，把灯调暗了一格。\n\n苏玥：「我先上去睡。杯子留着，明早再收。」', is_hidden: false },
+      { message_id: 1, role: 'assistant', name: '林清', message: '雨声把窗子填满。她把杯子推到你面前，杯壁还留着温度。\n\n<say who="林清">「今晚的雨，好像不打算停。」</say>\n\n苏玥靠在吧台边，指尖敲了敲杯沿。\n\n<say who="苏玥">「那就别急着走。」</say>\n\n<say who="苏玥">「反正你也不赶时间。」</say>\n\n<say who="林清">「……随你。」</say>', is_hidden: false },
+      { message_id: 2, role: 'assistant', name: '苏玥', message: '林清在沙发另一头坐下，外套没有收走，只是搭在椅背上。\n\n<say who="苏玥">「你们俩，一个比一个能熬。」</say>\n\n她把灯调暗了一格。', is_hidden: false },
       { message_id: 3, role: 'assistant', name: '林清', message: '<div data-test-banner style="min-height:100vh;padding:18px;border:1px solid #d9c6cc;border-radius:12px;background:#fdf6f8">预设前端面板（min-height:100vh）<p>用于检验 iframe 高度是否被 100vh 撑开。</p></div>', is_hidden: false },
     ];
     /* 无头环境里 screen.orientation.lock 可能永不 settle，预览层直接让它失败，避免卡在引导页 */

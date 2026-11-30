@@ -344,6 +344,25 @@ function envOf(messageId: number) {
   return label;
 }
 
+/* 世界书约定的台词标签：<say who="林清">「…」</say>
+   ST 正则通常会先把它转成「林清：「…」」，这里只做兜底，防止正则没启用时露标签 */
+const TALK_TAG = /<say\s+who\s*=\s*"([^"]+)"\s*>([\s\S]*?)<\/say>/gi;
+
+type TalkPart = { kind: 'text'; text: string } | { kind: 'talk'; speaker: string; text: string };
+
+function splitTalkTags(content: string): TalkPart[] {
+  const parts: TalkPart[] = [];
+  let last = 0;
+  for (const match of content.matchAll(TALK_TAG)) {
+    const at = match.index ?? 0;
+    if (at > last) parts.push({ kind: 'text', text: content.slice(last, at) });
+    parts.push({ kind: 'talk', speaker: match[1].trim(), text: match[2].trim() });
+    last = at + match[0].length;
+  }
+  if (last < content.length) parts.push({ kind: 'text', text: content.slice(last) });
+  return parts;
+}
+
 function buildMessage(row: ChatRow, segments: MessageSegment[], name: string, isLast: boolean) {
     const article = make('article', `story-msg story-msg-${row.role === 'user' ? 'user' : 'assistant'}`);
     const head = make('div', 'story-head');
@@ -358,6 +377,34 @@ function buildMessage(row: ChatRow, segments: MessageSegment[], name: string, is
         frame.setAttribute('title', '预设状态栏');
         frame.srcdoc = pageSrcdoc(segment.content);
         content.append(frame);
+        return;
+      }
+      const talkParts = row.role === 'user' ? [] : splitTalkTags(segment.content);
+      if (talkParts.some(part => part.kind === 'talk')) {
+        const text = make('div', 'story-bubble story-text');
+        let lastSpeaker = '';
+        let box: { speaker: string; text: HTMLElement } | null = null;
+        talkParts.forEach((part, index) => {
+          if (part.kind === 'text') {
+            /* 标签前后的换行要裁掉，否则会渲染成一串空行把间距撑开；
+               只有真的写了旁白才断开当前对话框，纯换行不该拆成两块 */
+            const rest = part.text.trim();
+            if (!rest) return;
+            box = null;
+            renderProse(text, rest);
+            return;
+          }
+          if (box && lastSpeaker === part.speaker) {
+            box.text.textContent = `${box.text.textContent}\n${part.text}`;
+            return;
+          }
+          const node = dialogueBox(part.speaker, part.text);
+          node.style.setProperty('--i', String(index));
+          text.append(node);
+          lastSpeaker = part.speaker;
+          box = { speaker: part.speaker, text: node.querySelector('.story-dialogue-text') as HTMLElement };
+        });
+        content.append(text);
         return;
       }
       if (/<[a-z][\s\S]*>/i.test(segment.content)) {

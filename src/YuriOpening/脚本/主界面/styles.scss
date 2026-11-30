@@ -9057,6 +9057,17 @@
   gap: 8px;
 }
 
+#yuri-front .story-avatar {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--m-accent, var(--paper-accent));
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, var(--m-soft, var(--paper-accent-soft)), var(--paper-face) 78%);
+  color: var(--m-accent, var(--paper-accent));
+  font-family: var(--paper-serif);
+  line-height: 1;
+}
+
 #yuri-front .story-dialogue .story-avatar {
   width: 22px;
   height: 22px;
