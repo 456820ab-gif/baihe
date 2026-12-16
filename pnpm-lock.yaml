@@ -183,9 +183,12 @@ importers:
       javascript-obfuscator:
         specifier: ^5.12.0
         version: 5.12.0
+<<<<<<< HEAD
       jsdom:
         specifier: ^30.1.3
         version: 30.1.3
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
       mini-css-extract-plugin:
         specifier: ^2.10.2
         version: 2.10.2(webpack@5.113.0)
@@ -292,6 +295,7 @@ packages:
   '@antfu/utils@0.7.10':
     resolution: {integrity: sha512-+562v9k4aI80m1+VuMHehNJWLOFjBnXn3tdOitzD0il5b7smkSBal4+a3oKiQTbrwMmN/TBUMDvbdoWDehgOww==}
 
+<<<<<<< HEAD
   '@asamuzakjp/css-color@7.2.0':
     resolution: {integrity: sha512-+JNLVlzePs1XiBT5s9aVkEjOePRoB//tk3bc69BGdzQCz7EICVSQuVPZu6tjc7vAJxBx5fama67LbOltwnXzPQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
@@ -300,6 +304,8 @@ packages:
     resolution: {integrity: sha512-KEFmnPL3C45Q3uPq+DemABjearFV7QJMPJRB4AbLwDvL9UtelAJaN3rzihbklNf5UfhRTsm4gArbq7PyChb5Pg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
   '@babel/code-frame@7.29.20':
     resolution: {integrity: sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==}
     engines: {node: '>=6.9.0'}
@@ -338,10 +344,13 @@ packages:
     resolution: {integrity: sha512-w3mTVpalNxUkJYefGAdlRZv+58cxy/DbyR1/78a98hZosWRkGxWGy4Kj4kuMxB0N25vOrKo26G1TU4N+43Loqw==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
+<<<<<<< HEAD
   '@bramus/specificity@2.4.6':
     resolution: {integrity: sha512-ehaDN0FslKvgpagkz74OxIHfQoqsHTAUkU2UdJsk9b3nyMgmXAc0pVm5gtyHX+0ltpbrKFEBsFiXIuSairsttA==}
     hasBin: true
 
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
 
@@ -1402,8 +1411,13 @@ packages:
   brace-expansion@1.1.22:
     resolution: {integrity: sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==}
 
+<<<<<<< HEAD
   brace-expansion@5.1.4:
     resolution: {integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==}
+=======
+  brace-expansion@5.1.5:
+    resolution: {integrity: sha512-+yXzsV+RwvCAGqV8W0WILg2cuoFtwpbbgup8JMlffopXf4sr/IJIewUK3tzaoO7oapMGKT4OEBFOh6bvxIy3rA==}
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -1673,10 +1687,13 @@ packages:
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
+<<<<<<< HEAD
 
   data-urls@8.0.0:
     resolution: {integrity: sha512-JQUCCK+/CAGbGGx618PlFZMXH81Jtj7t73CHv9dd/zVWvxgGT2zLFRjnKb+Ng46GIwcy+f7f88qd4duqllK+WQ==}
     engines: {node: ^22.14.0 || >=24.0.0}
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   data-view-buffer@1.0.2:
     resolution: {integrity: sha512-EmKO5V3OLXh1rtK2wgXRansaK1/mtVdTUEiEI0W8RkvgT05kfxaH29PliLnpLP73yYO6142Q72QNa8Wx/A5CqQ==}
@@ -2895,9 +2912,12 @@ packages:
   mdn-data@2.0.4:
     resolution: {integrity: sha512-iV3XNKw06j5Q7mi6h+9vbx23Tv7JkjEVgKHW4pimwyDGWm0OIQntJJ+u1C6mg6mK1EaTv42XQ7w76yuzH7M2cA==}
 
+<<<<<<< HEAD
   mdn-data@2.27.1:
     resolution: {integrity: sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ==}
 
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
   mdn-data@2.38.1:
     resolution: {integrity: sha512-Szm3orFLXzfE0+i+lTqxl37von6JY7Du5PRj7Lw6ScS4NiLVK5565eWJ9JkpImJ26OWkXXgX6r4Q51SZYcLHCw==}
 
@@ -4255,18 +4275,24 @@ packages:
       typescript:
         optional: true
 
+<<<<<<< HEAD
   w3c-xmlserializer@6.0.0:
     resolution: {integrity: sha512-4Nsy8K5Tr6SPDH9jhKJOHf7ChDrc1zufZTVSF7x72hwuEXBqxqk9G6cK+K2NRUtB3iELRJqjXb4JPDMBjMTl2Q==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
   watchpack@2.8.0:
     resolution: {integrity: sha512-4FxpPce9Z1mlqDKSKJDmsFrnlkQnWW41Ne3AnLGV1jQFNgzp4YJOw78Em68PiuWVPIzyc/4NwjU556BImZCT3w==}
     engines: {node: '>=10.13.0'}
 
+<<<<<<< HEAD
   webidl-conversions@8.0.1:
     resolution: {integrity: sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==}
     engines: {node: '>=20'}
 
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
   webpack-cli@7.3.3:
     resolution: {integrity: sha512-oAceugsrptqM8+nPAfIh0MNBAbdm16PnH/+cOoLn1i9LZZU7jztYiqpcQm+ixlM/8lNCNtUPRdg9hYgLdwklsw==}
     engines: {node: '>=20.9.0'}
@@ -4369,8 +4395,13 @@ packages:
     resolution: {integrity: sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==}
     engines: {node: '>=10'}
 
+<<<<<<< HEAD
   ws@8.23.2:
     resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
+=======
+  ws@8.23.3:
+    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4440,6 +4471,7 @@ snapshots:
 
   '@antfu/utils@0.7.10': {}
 
+<<<<<<< HEAD
   '@asamuzakjp/css-color@7.2.0':
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
@@ -4457,6 +4489,10 @@ snapshots:
 
   '@babel/code-frame@7.29.20':
     dependencies:
+=======
+  '@babel/code-frame@7.29.20':
+    dependencies:
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
       '@babel/helper-validator-identifier': 7.29.20
       js-tokens: 4.0.0
       picocolors: 1.1.1
@@ -4478,6 +4514,7 @@ snapshots:
       '@babel/types': 8.1.8
 
   '@babel/types@7.29.20':
+<<<<<<< HEAD
     dependencies:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
@@ -4490,6 +4527,16 @@ snapshots:
   '@bramus/specificity@2.4.6':
     dependencies:
       css-tree: 3.2.1
+=======
+    dependencies:
+      '@babel/helper-string-parser': 7.29.20
+      '@babel/helper-validator-identifier': 7.29.20
+
+  '@babel/types@8.1.8':
+    dependencies:
+      '@babel/helper-string-parser': 8.1.8
+      '@babel/helper-validator-identifier': 8.1.8
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   '@cacheable/memory@2.2.0':
     dependencies:
@@ -5546,7 +5593,11 @@ snapshots:
       balanced-match: 1.0.2
       concat-map: 0.0.1
 
+<<<<<<< HEAD
   brace-expansion@5.1.4:
+=======
+  brace-expansion@5.1.5:
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
     dependencies:
       balanced-match: 4.0.4
 
@@ -5862,6 +5913,7 @@ snapshots:
   cssom@0.5.0: {}
 
   csstype@3.2.4: {}
+<<<<<<< HEAD
 
   data-urls@8.0.0:
     dependencies:
@@ -5869,6 +5921,8 @@ snapshots:
       whatwg-url: 17.3.2
     transitivePeerDependencies:
       - '@noble/hashes'
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   data-view-buffer@1.0.2:
     dependencies:
@@ -6034,7 +6088,11 @@ snapshots:
       cors: 2.8.6
       debug: 4.4.3
       engine.io-parser: 5.2.3
+<<<<<<< HEAD
       ws: 8.23.2
+=======
+      ws: 8.23.3
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -7150,8 +7208,11 @@ snapshots:
   lower-case@2.0.2:
     dependencies:
       tslib: 2.9.1
+<<<<<<< HEAD
 
   lru-cache@11.6.0: {}
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   magic-string-ast@1.0.3:
     dependencies:
@@ -7231,8 +7292,11 @@ snapshots:
 
   mdn-data@2.0.4: {}
 
+<<<<<<< HEAD
   mdn-data@2.27.1: {}
 
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
   mdn-data@2.38.1: {}
 
   mediaquery-text@1.2.0:
@@ -7404,12 +7468,20 @@ snapshots:
   minimatch@11.0.13:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
+<<<<<<< HEAD
       brace-expansion: 5.1.4
+=======
+      brace-expansion: 5.1.5
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   minimatch@11.0.4:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
+<<<<<<< HEAD
       brace-expansion: 5.1.4
+=======
+      brace-expansion: 5.1.5
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   minimatch@3.1.5:
     dependencies:
@@ -8047,7 +8119,11 @@ snapshots:
   socket.io-adapter@2.5.9:
     dependencies:
       debug: 4.4.3
+<<<<<<< HEAD
       ws: 8.23.2
+=======
+      ws: 8.23.3
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -8260,6 +8336,7 @@ snapshots:
   toastr@2.1.4:
     dependencies:
       jquery: 4.1.0
+<<<<<<< HEAD
 
   tough-cookie@6.1.1:
     dependencies:
@@ -8268,6 +8345,8 @@ snapshots:
   tr46@7.0.0:
     dependencies:
       punycode: 2.3.1
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   trim-lines@3.0.1: {}
 
@@ -8395,8 +8474,11 @@ snapshots:
   undici@6.29.2: {}
 
   undici@7.30.5: {}
+<<<<<<< HEAD
 
   undici@8.14.1: {}
+=======
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   unified@11.0.5:
     dependencies:
@@ -8697,6 +8779,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
+<<<<<<< HEAD
   w3c-xmlserializer@6.0.0:
     dependencies:
       xml-name-validator: 5.0.0
@@ -8707,6 +8790,12 @@ snapshots:
 
   webidl-conversions@8.0.1: {}
 
+=======
+  watchpack@2.8.0:
+    dependencies:
+      graceful-fs: 4.2.12
+
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
   webpack-cli@7.3.3(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.113.0):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
@@ -8846,7 +8935,11 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
+<<<<<<< HEAD
   ws@8.23.2: {}
+=======
+  ws@8.23.3: {}
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
 
   xdg-app-paths@5.5.1:
     dependencies:
